@@ -95,3 +95,38 @@ if err != nil {
 ```
 
 prints out `Applying update to unknown subtree. Proof needed.`. To manipulate `Record`s that are not stored by a `collection`, you first need to verify a `Proof` for those `Record`s. We will get to that later.
+
+## `Record`s and `Proof`s
+
+Now that we know how to add, remove and update records, we can discuss what makes a `collection` such a useful instrument: `Proof`s.
+
+### `Get()`ting a `Record`
+
+Before understanding `Proof`s, it is important to understand `Record`s. As we said, a `collection` is a *key / value* store. This means that in principle we could use a `collection` as we would use an (unnecessarily slow) Go `map`.
+
+As in any *key / value* store, data can be retrieved from a `collection` by providing a `key`. Let us try to retrieve to `Record`s, one for an existing `key` and one for a non-existing `key`. We can do that by
+
+```Go
+dog, dogerr := my_collection.Get([]byte("dog")).Record()
+cat, caterr := my_collection.Get([]byte("cat")).Record()
+```
+
+Now, **attention!** Here one could expect `dogerr` to be `Nil` and `caterr` to be some `Error` like: `Key not found`. You will notice, however, that *both* errors are `Nil`. 
+
+When fetching a `Record`, not finding any association corresponding to a `key` is not considered an error: in fact, the retrieval process was completed successfully and no association was found. So both of the above calls will return a `Record` object and no error.
+
+To find out if an association was found for keys `dog` and `cat` we can use `Match()`:
+
+```Go
+fmt.Println(dog.Match()) // true (found)
+fmt.Println(cat.Match()) // false (not found)
+```
+
+As in the manipulators case, `Get()` returns an `Error` when a `collection` cannot determine if an association exists for the `key` provided because it is not storing the corresponding `Record`. For example a `verifier`, which does not permanently store any association, when queried as follows:
+
+```Go
+dog, dogerr = my_verifier.Get([]byte("dog")).Record()
+fmt.Println(dogerr)
+```
+
+prints out: `Record lies in an unknown subtree.`
