@@ -66,3 +66,32 @@ my_collection.Remove([]byte("ant")) // Removes the record for "ant"
 my_collection.Set([]byte("dog"), uint64(4), []byte("mammal")) // Note how you need to provide all fields to be set
 my_collection.SetField([]byte("dog"), 1, []byte("puppy")) // Sets only the second field, i.e., the Data one.
 ```
+
+Now `my_collection` contains one record that associates to `[]byte("dog")` the values `uint64(4)` and `[]byte("puppy")`.
+
+### Errors
+
+All manipulators return an `error` if something goes wrong. For example:
+
+```go
+err := my_collection.Add([]byte("dog"), uint64(55), []byte("lorem ipsum"))
+
+if err != nil {
+	fmt.Println(err)
+}
+```
+Outputs `Key collision.`, since a record with key `[]byte("dog")` already exists in `my_collection`. 
+
+#### Unknown subtrees
+
+An `error` that all manipulators can return is `Applying update to unknown subtree. Proof needed.`. This happens when you try to manipulate a part of a `collection` that is not locally stored. Remember that, while the set of *provable `Record`s* a `collection` can store is uniquely determined by its *state*, a `collection` can store an arbitrary subset of them. In particular, as we said in [[Collection as a black box]], `verifier`s (permanently) store no association, so for example
+
+```go
+err = my_verifier.Add([]byte("myrecord"), uint64(65), []byte("This will never work."))
+
+if err != nil {
+	fmt.Println(err)
+}
+```
+
+prints out `Applying update to unknown subtree. Proof needed.`. To manipulate `Record`s that are not stored by a `collection`, you first need to verify a `Proof` for those `Record`s. We will get to that later.
