@@ -1,5 +1,3 @@
-# collections
-
 [![Build Status](https://travis-ci.org/dedis/student_17_collections.svg?branch=develop)](https://travis-ci.org/dedis/student_17_collections)
 [![Codecov branch](https://img.shields.io/codecov/c/github/dedis/student_17_collections/develop.svg)](https://codecov.io/gh/dedis/student_17_collections/branch/develop)
 
