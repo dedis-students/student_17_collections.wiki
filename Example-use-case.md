@@ -28,3 +28,14 @@ In order to prevent the untrusted server from maliciously altering their permiss
  * Each user will run a `verifier` for each group, permanently storing only a fixed size *state*.
  * `Update`s to each `collection` will be broadcasted by the server to all `verifier`s, that will check them and apply them, thus keeping their *state* in sync with the `collection`s stored on the server.
  * Users will be able to query the server, and use their `verifier`s to check that it provides valid `Proof`s for the requested `Record`s.
+
+## Example usage
+
+The following slides show an example of how the state of the system could evolve in time for a small set of users.
+
+> ![](https://github.com/dedis/student_17_collections/blob/develop/assets/images/usecase/0.png)
+> ![](https://github.com/dedis/student_17_collections/blob/develop/assets/images/usecase/0.png)
+> ![](https://github.com/dedis/student_17_collections/blob/develop/assets/images/usecase/0.png)
+> ![](https://github.com/dedis/student_17_collections/blob/develop/assets/images/usecase/0.png)
+> ![](https://github.com/dedis/student_17_collections/blob/develop/assets/images/usecase/0.png)
+> ![](https://github.com/dedis/student_17_collections/blob/develop/assets/images/usecase/0.png)
