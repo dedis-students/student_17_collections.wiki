@@ -1,5 +1,3 @@
-# Example use case
-
 In this page we address the following question:
 
 > What problem does a `collection` solve? In what situation is it useful to use a `collection`?
