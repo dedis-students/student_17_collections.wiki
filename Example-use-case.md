@@ -4,7 +4,7 @@ In this page we address the following question:
 
 We will do so by presenting a simple example problem, and discussing how it can be addressed by using a `collection`. Here we will not discuss any implementation detail, but rather focus on the high-level features of a `collection`-based design.
 
-If you already know about `collection`s, and want to learn how to use them, you can go directly to [[Basic tutorial|basic-tutorial]] or look at one of the examples available.
+If you already know about `collection`s, and want to learn how to use them, you can head over to [[Basic tutorial]] or look at one of the examples available.
 
 ## The scenario
 
