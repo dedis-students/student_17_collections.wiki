@@ -43,3 +43,26 @@ You can define personalized `Field`s (see [[Custom fields]]), but some are offer
 my_collection = collections.EmptyCollection(collections.Stake64{}, collections.Data{})
 my_verifier = collections.EmptyVerifier(collections.Stake64{}, collections.Data{})
 ```
+
+## Manipulators
+
+The `Record`s in a `collection` can be altered using four **manipulators**:
+
+ * `Add(key, values...)` to add a new record that associates `key` to `values...`. Note that `values...` **must** have a one-to-one correspondence with the `Field`s we provided in the constructor, so in this case we will have to provide an `uint64` and a `[]byte` (which are the value types for `Stake64` and `Data`, respectively).
+ * `Remove(key)` to remove a record with a given `key`.
+ * `Set(key, values...)`, which updates all the `values...` associated to a given `key`.
+ * `SetField(key, field, value)`, which updates only the value number `field` associated to `key` and sets it to `value`.
+
+In general, one or more manipulator calls will be wrapped into an `Update` object (which also carries proofs: this allows it to be verified and applied also on `collection`s that are not currently storing the records that are being altered, like a `verifier`, see [[Collection as a black box]] for more information).
+
+For now, however, let us directly use the manipulators to add some `Record`s to `my_collection`:
+
+```Go
+my_collection.Add([]byte("ant"), uint64(6), []byte("insect")) // Adds an association between key "ant" and values 6 and "insect".
+my_collection.Add([]byte("dog"), uint64(4), []byte{}) // Another record with empty data field.
+
+my_collection.Remove([]byte("ant")) // Removes the record for "ant"
+
+my_collection.Set([]byte("dog"), uint64(4), []byte("mammal")) // Note how you need to provide all fields to be set
+my_collection.SetField([]byte("dog"), 1, []byte("puppy")) // Sets only the second field, i.e., the Data one.
+```
