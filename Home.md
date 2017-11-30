@@ -6,6 +6,6 @@ A `collection` is a Merkle-tree based data structure to securely and verifiably 
 ## Wiki index
 
 ### Overview
- * [[Example use case]]
  * [[Collection as a black box]]
+ * [[Example use case]]
  * [[Basic tutorial]]
