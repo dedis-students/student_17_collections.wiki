@@ -15,3 +15,16 @@ The users of an online community want to organize themselves into three groups w
  * **`readonly`**: users in this group can only read documents.
 
 A server is available for users to store and retrieve data. However, the server is managed by a third party that the users don't trust. Indeed, they will assume that, if it will have the opportunity to do so, the server **will** maliciously alter the table of permession levels in order, e.g., to gain control of the community.
+
+## The `collection` approach
+
+**Hint**: to better understand this example, it might be useful to first read [[Collection as a black box]].
+
+In order to prevent the untrusted server from maliciously altering their permissions table while still being able to outsource its storage, the users can make use of `collection`s as follows:
+
+ * The untrusted server will store one `collection` for each group.
+ * Each `collection` will associate no value to each key. Therefore each `collection` will, in practice, represent a set, just like a `map[string]struct{}` can be used in Go to store a set of `string`s.
+ * The set of *provable `Record`s* for each `collection` will represent the set of users in each permission group.
+ * Each user will run a `verifier` for each group, permanently storing only a fixed size *state*.
+ * `Update`s to each `collection` will be broadcasted by the server to all `verifier`s, that will check them and apply them, thus keeping their *state* in sync with the `collection`s stored on the server.
+ * Users will be able to query the server, and use their `verifier`s to check that it provides valid `Proof`s for the requested `Record`s.
