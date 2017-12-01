@@ -82,3 +82,23 @@ Paths enable us to uniquely determine where a leaf storing a `Record` should be 
    * Two placeholder leaves.
 
 In [[Paths]] we discuss more in depth why the two rules above uniquely position every key within each tree. Intuitively, the first rule allows us to navigate to the `Record` storing an association by computing the hash of its key and traversing the tree accordingly. The second rule ensures that the tree is maximally compact, i.e., that the tree minimizes the total number of nodes.
+
+## Example tree
+
+Let us consider an example scenario, where we want to store in a `collection` with one `Data` field (see [[Basic tutorial]] for more information) the following associations: `cat -> four`, `spider -> eight`, `chicken -> two`, `ant -> six` and `snake -> zero`.
+
+We can then compute the hash of each key, and translate it to a path:
+
+|Key       | Hash (hex) | Hash (bin)              | Path                  |
+|----------|------------|-------------------------|-----------------------|
+|`cat`     | `c7580f..` | `1100 0011 0101 1000..` | ⇘⇘⇙⇙ ⇙⇙⇘⇘ ⇙⇘⇙⇘ ⇘⇙⇙⇙.. |
+|`spider`  | `09d063..` | `0000 1001 1101 0000..` | ⇙⇙⇙⇙ ⇘⇙⇙⇘ ⇘⇘⇙⇘ ⇙⇙⇙⇙.. |
+|`chicken` | `33cd78..` | `0011 0011 1100 1101..` | ⇙⇙⇘⇘ ⇙⇙⇘⇘ ⇘⇘⇙⇙ ⇘⇘⇙⇘.. |
+|`ant`     | `3a236f..` | `0011 1010 0010 0011..` | ⇙⇙⇘⇘ ⇘⇙⇘⇙ ⇙⇙⇘⇙ ⇙⇙⇘⇘.. |
+|`snake`   | `6d717f..` | `0110 1101 0111 0001..` | ⇙⇘⇘⇙ ⇘⇘⇙⇘ ⇙⇘⇘⇘ ⇙⇙⇙⇘.. |
+
+**Remark: the hashes in the table might not correspond to actual hashes in the code: the topology of the tree could therefore be different in a real `collection`. This is to be intended just as an example.**
+
+If we apply the rules defined in the previous section by placing each `Record`-storing leaf on the path defined by the hash of its key and minimizing the size of the tree, we obtain the following topology:
+
+![tree](https://github.com/dedis/student_17_collections/blob/develop/assets/images/tree.png "Collection tree")
