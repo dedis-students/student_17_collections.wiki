@@ -148,6 +148,8 @@ As we have seen in [[Collection as a black box]], a `collection` with state *s* 
 
 In this section we provide an overview on how to use `Proof`s, without any detail on their design. For further information, see [[Proofs]].
 
+### `Get()`ting a `Proof`
+
 Let us start again with an empty `collection` and an empty `verifier`. In this example, we will only have one `Stake64` field to improve readability. You can use what you have learned in the previous sections to generalize to a context with more than one field.
 
 ```Go
@@ -172,6 +174,8 @@ fmt.Prinltn(proof.Match())
 prints out `false`.
 
 As we discuss in [[Proofs]], a key feature of `collection`s is that they can prove not only the existence of an association, but also its non-existence. In this case, `proof` proves that no `Record` with key `[]byte("dog")`  exists in the set of *provable `Record`s* that `my_collection` and `my_verifier` share.
+
+### `Verify()`ing a `Proof`
 
 Let us now feed `proof` to `my_verifier`:
 
@@ -223,4 +227,17 @@ we will successfully get a `proof`, now with `proof.Match() == true`. However, i
 proof, err = my_verifier.Get([]byte("dog")).Proof()
 ```
 
-we get again the error `Record lies in an unknown subtree.`.
+we get again the error `Record lies in an unknown subtree.`. This is due to the fact that a `verifier` is **configured** to not store permanently any `Record`. A `verifier` will *temporarily* store a `Record` only to allow manipulation.
+
+After a manipulator is used on a `collection` (remember, a `verifier` *is* a `collection`), all the `Record`s that the `collection` is not configured to permanently store are **garbage collected**. See [[Scope]] for further information.
+
+**Remark**: garbage collection is not performed if a transaction is ongoing. See [[Transactions]] for further information.
+
+### `Serialize()`ing a `Proof`
+
+As we have seen in [[Collection as a black box]], unlike `Record`s, `Proof`s are designed to be verified, and can be exchanged among non-trusted parties. In order to make it easy to exchange `Proof`s, a `collection` offers a `Serialize()` and a `Deserialize()` method:
+
+```Go
+buffer := collection.Serialize(proof) // A []byte that contains a representation of proof. This can be sent over any data channel.
+proofagain, deserializeerr := collection.Deserialize(buffer) // It works, and you get proof again in proofagain
+```
