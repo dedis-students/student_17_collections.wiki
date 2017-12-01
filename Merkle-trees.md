@@ -67,3 +67,18 @@ An **unknown node** has no children and no member except for a `label`. It repre
  * From a placeholder leaf, by dropping its (empty) key and values.
 
 An unknown node can be securely restored to being either an internal node, a leaf or a placeholder leaf using a **node dump** (see [[Proofs]] for more information).
+
+## Paths
+
+As we said in the previous section, a `Record` is stored in a leaf in a Merkle tree. As we discuss in more in depth [[Paths]], **where** leaves are placed in the tree is of critical importance to their retrieval and manipulation. Indeed, given a set of *provable `Records`* (see [[Collection as a black box]]), the tree representing them should be uniquely determined. 
+
+In order to do so, we define a **path** as a sequence of adjacent nodes in a tree that starts from the root and ends in a leaf. It is easy to see that a *path* can be easily encoded in the bits of a binary string: starting from the root, we can translate `0` to `navigate to the left child` and `1` to `navigate to the right child` until we reach a leaf.
+
+Paths enable us to uniquely determine where a leaf storing a `Record` should be placed:
+
+ * A leaf storing an association `key -> values...` always lies on the *path* defined by the bit expansion of the hash of `key` (**and `key` alone**).
+ * An internal node cannot have as children:
+   * A leaf and a placeholder leaf.
+   * Two placeholder leaves.
+
+In [[Paths]] we discuss more in depth why the two rules above uniquely position every key within each tree. Intuitively, the first rule allows us to navigate to the `Record` storing an association by computing the hash of its key and traversing the tree accordingly. The second rule ensures that the tree is maximally compact, i.e., that the tree minimizes the total number of nodes.
