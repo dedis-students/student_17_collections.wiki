@@ -13,3 +13,4 @@ A `collection` is a Merkle-tree based data structure to securely and verifiably 
 ### Design
  * [[Merkle trees]]
    * [[Paths]]
+   * [[Values and navigation]]
