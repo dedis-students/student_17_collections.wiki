@@ -107,7 +107,7 @@ dog, dogerr := my_collection.Get([]byte("dog")).Record()
 cat, caterr := my_collection.Get([]byte("cat")).Record()
 ```
 
-Now, **attention!** Here one could expect `dogerr` to be `Nil` and `caterr` to be some `Error` like: `Key not found`. You will notice, however, that *both* errors are `Nil`. 
+Now, **attention!** Here one could expect `dogerr` to be `nil` and `caterr` to be some `Error` like: `Key not found`. You will notice, however, that *both* errors are `nil`. 
 
 When fetching a `Record`, not finding any association corresponding to a `key` is not considered an error: in fact, the retrieval process was completed successfully and no association was found. So both of the above calls will return a `Record` object and no error.
 
@@ -134,7 +134,7 @@ Along with `Match()`, a `Record` object offers two getters, namely:
 ```Go
 fmt.Println(dog.Key()) // Byte representation of "dog"
 
-dogvalues, err := dog.Values() // err will be non-Nil only if you ask for Values() and Match() is false.
+dogvalues, err := dog.Values() // err will be non-nil only if you ask for Values() and Match() is false.
 
 fmt.Println(dogvalues[0].(uint64)) // 6
 fmt.Println(dogvalues[1].([]byte)) // Byte representation of "puppy"
@@ -144,4 +144,83 @@ fmt.Println(dogvalues[1].([]byte)) // Byte representation of "puppy"
 
 ## `Proof`s
 
-As we have seen in [[Collection as a black box]], a `collection` with state *s* storing a `Record` *r* can produce an *(s, r)* `Proof` that anyone can verify. 
+As we have seen in [[Collection as a black box]], a `collection` with state *s* storing a `Record` *r* can produce an *(s, r)* `Proof` that anyone can verify. A `collection` with state *s* that does not store a `Record` *r* can, provided with an *(s, r)* `Proof`, extend the set of `Record`s it stores to include *r*.
+
+In this section we provide an overview on how to use `Proof`s, without any detail on their design. For further information, see [[Proofs]].
+
+Let us start again with an empty `collection` and an empty `verifier`. In this example, we will only have one `Stake64` field to improve readability. You can use what you have learned in the previous sections to generalize to a context with more than one field.
+
+```Go
+my_collection = EmptyCollection(Stake64{})
+my_verifier = EmptyVerifier(Stake64{})
+```
+
+As we said, `my_collection` will store all its *provable `Record`s*, while `my_verifier` will (permanently) store no `Record`. However, the *state* of `my_collection` is identical to that of `my_verifier`, and corresponding to an empty set of *provable `Record`s*. 
+
+Let us now `Get()` our first `Proof`:
+
+```Go
+proof, err := collection.Get([]byte("dog")).Proof()
+```
+
+Like `Record`s, `Proof`s are valid even if no association is found with the key provided, and like in the `Record` case,
+
+```Go
+fmt.Prinltn(proof.Match())
+```
+
+prints out `false`.
+
+As we discuss in [[Proofs]], a key feature of `collection`s is that they can prove not only the existence of an association, but also its non-existence. In this case, `proof` proves that no `Record` with key `[]byte("dog")`  exists in the set of *provable `Record`s* that `my_collection` and `my_verifier` share.
+
+Let us now feed `proof` to `my_verifier`:
+
+```Go
+if my_verifier.Verify(proof) {
+	fmt.Println("Success!")
+}
+```
+
+The above prints out `Success!`. `my_verifier` succesfully `Verify()`ed `proof` because:
+
+ * It is consistent (each step of the proof is valid, for more information see [[Proofs]]).
+ * It is an *(s, r)* `Proof`, where *s* is the state of *my_verifier*.
+
+Calling `Verify()` on a `Proof` has not only the effect of returning `true` if the `Proof` is valid. It also serves the purpose to (sometimes temporarily) **extend** the knowledge of the `collection` that verifies it. Since it `Verify()`ed `proof`, `my_verifier` now stores the information needed to prove that `dog` is not among its set of *provable `Record`s*. 
+
+Incidentally (see [[Manipulators]] further information) this is just enough information to use the `Add()` manipulator to add a new `Record` to `my_verifier`, with key `dog`.
+
+Let us try this out. If we try:
+
+```Go
+proof, err = my_verifier.Get([]byte("dog")).Proof()
+```
+
+we get `err == nil`. We can also `Get()` a `Record`:
+
+```Go
+dog, dogerr := my_verifier.Get([]byte("dog")).Record()
+```
+
+Let us now try to use the same manipulator to `Add()` a record with key `dog` to both `my_collection` and `my_verifier`:
+
+```Go
+err = my_collection.Add([]byte("dog"), uint64(4)) // Success..
+err = my_verifier.Add([]byte("dog"), uint64(4)) // .. and success!
+```
+
+It worked! Since it `Verify()`ed `proof`, `my_verifier` had temporarily stored enough information to be able to manipulate `dog`. `my_verifier` has autonomously recomputed a new *state*, whose set of *provable `Record`s* includes the association `dog -> 4`. 
+
+If we now try:
+
+```Go
+proof, err = my_collection.Get([]byte("dog")).Proof()
+```
+
+we will successfully get a `proof`, now with `proof.Match() == true`. However, if we try the same on `my_verifier`:
+
+```Go
+proof, err = my_verifier.Get([]byte("dog")).Proof()
+```
+
+we get again the error `Record lies in an unknown subtree.`.
