@@ -103,7 +103,7 @@ If we apply the rules defined in the previous section by placing each `Record`-s
 
 ![tree](https://github.com/dedis/student_17_collections/blob/develop/assets/images/tree.png "Collection tree")
 
-In the image above, internal nodes are represented in blue, leaves are represented in green, and placeholder leaves are represented in yellow. In this example is no unknown node.
+In the image above, internal nodes are represented in blue, leaves are represented in green, and placeholder leaves are represented in yellow. In this example is no unknown node. Values in internal nodes have been omitted for simplicity (`Data` values in internal nodes are always empty, see [[Fields]]). 
 
 Note how:
 
