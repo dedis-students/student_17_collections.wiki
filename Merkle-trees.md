@@ -15,3 +15,23 @@ A `collection` stores `Record`s as follows:
  * The leaf storing a `Record` `[key -> values...]` lies on a **path** determined by the bit expansion of the hash of **`key`**, and **independent of `values`**.
  * A `Record` for `key` is retrieved and manipulated by traversing the tree along the *path* determined by `key` until a leaf is encountered.
  * The *state* of a `collection` is the **label** of the **root** of its corresponding Merkle tree.
+
+## Types of node
+
+The tree storing a `collection` is made by four types of **nodes**: **internal**, **leaf**, **placeholder leaf** and **unknown**, that we describe here. Each node has a **label**, whose value is given by the hash of a set of values determined by the type of the node.
+
+### Internal
+
+An **internal node** has always **exactly** two children (namely, a *left* and a *right* one). The **root** is always an internal node. An internal node does not store any `Record`.
+
+Its members include:
+
+ * A `label`.
+ * A set of `values...` determined by the `Field`s of the `collection`.
+
+The `label` of an internal node is computed by hashing together:
+
+ * A boolean value `false`, signifying that the node is not a leaf.
+ * Its `values`.
+ * The `label` of its left child.
+ * The `label` of its right child.
