@@ -8,8 +8,10 @@ For more introductory information about `collection`s in general, please refer t
 
 As we said in [[Collection as a black box]], a `collection` is a set of `Record`s in the form of *key / value* associations, with the property that if `record1 = [key1 -> values1...]` and `record2 = [key2 -> values2...]` are in the same `collection`, then `key1 != key2`.
 
-A `collection` stores `Record`s according to the following rules:
+A `collection` stores `Record`s as follows:
 
  * A `Record` is stored in an object that includes a `key` and zero or more `values`, depending on the `Field`s of the `collection` (see, e.g., [[Basic tutorial]] for more information).
  * Each `Record` is stored on a distinct leaf of a [Merkle tree](https://en.wikipedia.org/wiki/Merkle_tree). 
- * The leaf storing a `Record` `[key -> values...]` lies on a **path** determined by the bit expansion of the hash of **`key`**, and **independent of `values...`**.
+ * The leaf storing a `Record` `[key -> values...]` lies on a **path** determined by the bit expansion of the hash of **`key`**, and **independent of `values`**.
+ * A `Record` for `key` is retrieved and manipulated by traversing the tree along the *path* determined by `key` until a leaf is encountered.
+ * The *state* of a `collection` is the **label** of the **root** of its corresponding Merkle tree.
