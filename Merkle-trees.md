@@ -83,7 +83,9 @@ Paths enable us to uniquely determine where a leaf storing a `Record` should be 
 
 In [[Paths]] we discuss more in depth why the two rules above uniquely position every key within each tree. Intuitively, the first rule allows us to navigate to the `Record` storing an association by computing the hash of its key and traversing the tree accordingly. The second rule ensures that the tree is maximally compact, i.e., that the tree minimizes the total number of nodes.
 
-## Example tree
+## Examples
+
+### Full tree
 
 Let us consider an example scenario, where we want to store in a `collection` with one `Data` field (see [[Basic tutorial]] for more information) the following associations: `cat -> four`, `spider -> eight`, `chicken -> two`, `ant -> six` and `snake -> zero`.
 
