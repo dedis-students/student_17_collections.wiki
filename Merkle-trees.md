@@ -27,11 +27,43 @@ An **internal node** has always **exactly** two children (namely, a *left* and a
 Its members include:
 
  * A `label`.
- * A set of `values...` determined by the `Field`s of the `collection`.
+ * A set of `values...` determined by the `Field`s of the `collection`. See [[Values and navigation]] for further information about values on internal nodes.
 
 The `label` of an internal node is computed by hashing together:
 
- * A boolean value `false`, signifying that the node is not a leaf.
+ * The boolean value `false`, signifying that the node is not a leaf.
  * Its `values`.
  * The `label` of its left child.
  * The `label` of its right child.
+
+See [[Values and navigation]] for information on how the `values` of an internal node are computed, given the `Field`s of a `collection`, from the `values` of its children.
+
+### Leaf
+
+A **leaf** has no children, and it stores one `Record` in the form of an association `key -> values...`.
+
+Its members include:
+
+ * A `label`.
+ * The `key` of the association.
+ * The `values...` corresponding to `key`.
+
+The `label` of a leaf is computed by hashing together:
+
+ * The boolean value `true`, signifying that the node is a leaf.
+ * Its `key`.
+ * Its `values`.
+
+### Placeholder leaf
+
+A **placeholder leaf** has no children and it stores no `Record`. A placeholder leaf is just a special type of leaf, where `key` is an empty string and `values` always form an empty set. Note how the `label` of a placeholder leaf is always a constant.
+
+### Unknown
+
+An **unknown node** has no children and no member except for a `label`. It represents one or more nodes whose content is not stored by the `collection`. An unknown node can be obtained:
+
+ * From an internal node, by dropping its values and all the nodes that are under it.
+ * From a leaf, by dropping its key and its values.
+ * From a placeholder leaf, by dropping its (empty) key and values.
+
+An unknown node can be securely restored to being either an internal node, a leaf or a placeholder leaf using a **node dump** (see [[Proofs]] for more information).
