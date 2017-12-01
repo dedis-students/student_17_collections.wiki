@@ -102,3 +102,11 @@ We can then compute the hash of each key, and translate it to a path:
 If we apply the rules defined in the previous section by placing each `Record`-storing leaf on the path defined by the hash of its key and minimizing the size of the tree, we obtain the following topology:
 
 ![tree](https://github.com/dedis/student_17_collections/blob/develop/assets/images/tree.png "Collection tree")
+
+In the image above, internal nodes are represented in blue, leaves are represented in green, and placeholder leaves are represented in yellow. In this example is no unknown node.
+
+Note how:
+
+ * Placeholder leaves are used to ensure that internal nodes always have exactly two children.
+ * A placeholder leaf is never a sibling of a leaf or a placeholder leaf.
+ * Each association is stored in a leaf that lies on a path determined by the bit expansion of the hash of its key.
