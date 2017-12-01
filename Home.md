@@ -9,3 +9,7 @@ A `collection` is a Merkle-tree based data structure to securely and verifiably 
  * [[Collection as a black box]]
  * [[Example use case]]
  * [[Basic tutorial]]
+
+### Design
+ * [[Merkle trees]]
+   * [[Paths]]
