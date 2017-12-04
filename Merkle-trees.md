@@ -112,3 +112,13 @@ Note how:
  * Placeholder leaves are used to ensure that internal nodes always have exactly two children.
  * A placeholder leaf is never a sibling of a leaf or a placeholder leaf.
  * Each association is stored in a leaf that lies on a path determined by the bit expansion of the hash of its key.
+
+### Sharding by pruning
+
+As we have seen in [[Collection as a black box]] and [[Basic tutorial]], while its *state* (which we now know to be the label of the root of its Merkle tree) uniquely defines its set of *provable `Record`s*, a `collection` is free to store an arbitrary subset of them.
+
+This is achieved using *unknown nodes*. As we have seen before, an *unknown node* can be obtained by removing values, keys and descendants from a node, retaining only its label. While this obviously results in a loss of information (some `Record`s might no longer be accessible by the `collection`), the consistency of the Merkle tree is however preserved.
+
+Following from the previous example, a `collection` willing to store only the associations for `cat` and `snake` can replace node `(2, 0)` with an unknown node:
+
+![unknown](https://github.com/dedis/student_17_collections/blob/develop/assets/images/unknown.png "A tree with unknown node")
