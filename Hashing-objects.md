@@ -32,3 +32,27 @@ In order to successfully compute the label of a node, we therefore need a protoc
    + Hashing the 64 bit encoding of its size in **big endian format**.
    + Hashing its content.
  * An array of slices of bytes of arbitrary size is hashed by sequentially hashing each slice in the array. The previous point defines how each slice is hashed.
+
+### Labeling nodes
+
+#### Internal nodes
+
+The `label` of an internal node is computed by hashing in sequence:
+
+ * `uint8(0)` (corresponding to the boolean value `false`).
+ * For each `[]byte value` in the internal node:
+   + The 64 bit, big endian encoding of `len(value)`.
+   + `value`.
+ * The label of the left child of the node.
+ * The label of the right child of the node.
+
+#### Leaves
+
+The `label` of a leaf is computed by hashing in sequence:
+
+ * `uint8(1)` (corresponding to the boolean value `true`).
+ * The 64 bit, big endian encoding of `len(key)`.
+ * `key`.
+ * For each `[]byte value` in the leaf:
+   + The 64 bit, big endian encoding of `len(value)`.
+   + `value`.
