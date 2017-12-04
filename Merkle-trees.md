@@ -117,8 +117,14 @@ Note how:
 
 As we have seen in [[Collection as a black box]] and [[Basic tutorial]], while its *state* (which we now know to be the label of the root of its Merkle tree) uniquely defines its set of *provable `Record`s*, a `collection` is free to store an arbitrary subset of them.
 
-This is achieved using *unknown nodes*. As we have seen before, an *unknown node* can be obtained by removing values, keys and descendants from a node, retaining only its label. While this obviously results in a loss of information (some `Record`s might no longer be accessible by the `collection`), the consistency of the Merkle tree is however preserved.
+This is achieved using *unknown nodes*. As we have seen before, an *unknown node* can be obtained by removing values, keys and descendants from a node, retaining only its label. While this obviously results in a loss of information (some `Record`s might no longer be accessible by the `collection`), the consistency of the Merkle tree is preserved.
 
 Following from the previous example, a `collection` willing to store only the associations for `cat` and `snake` can replace node `(2, 0)` with an unknown node:
 
 ![unknown](https://github.com/dedis/student_17_collections/blob/develop/assets/images/unknown.png "A tree with unknown node")
+
+In the image above, unknown nodes are represented in red. Note how all the labels that are still present are left unchanged (`Hroot` and `H[2][0]` among them). The above tree:
+
+ * Has the same set of *provable `Record`s* as before.
+ * Can correctly navigate to (and prove, see [[Proofs]]) the `Record`s for `cat` and `snake`.
+ * Cannot navigate to any node under `(2, 0)`, and in particular to the leaves storing the `Record`s for `spider`, `chicken` and `ant`. In the code, an attempt to navigate through an *unknown node* results in the error `Record lies in an unknown subtree.` (that we have encountered in [[Basic tutorial]]).
