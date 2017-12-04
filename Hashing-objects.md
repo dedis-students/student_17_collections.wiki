@@ -18,5 +18,26 @@ As we discussed in [[Basic tutorial]], each `collection` is created with a set o
 In order to successfully compute the label of a node, we therefore need a protocol to compute the hash of:
 
  * Boolean values.
- * Slices of bytes.
- * Fixed-size slices of bytes of arbitrary size (the number of `Field`s in a `collection` is fixed, while the length of each `value` can vary).
+ * Arrays of bytes of fixed size.
+ * Slices of bytes of arbirary size.
+ * Arrays of slices of bytes of arbitrary size (the number of `Field`s in a `collection` is fixed, while the length of each `value` can vary).
+
+#### Boolean values
+
+ * Boolean value `false` is hashed as `uint8(0)`.
+ * Boolean value `true` is hashed as `uint8(1)`.
+
+#### Arrays of bytes of fixed size
+
+An array of bytes of fixed size is hashed as-is.
+
+#### Slices of bytes of arbitrary size
+
+A slice of bytes (`[]byte`) is hashed by:
+
+ * Hashing the 64 bit encoding of its size in **big endian format**.
+ * Hashing its content.
+
+#### Arrays of slices of bytes of arbitrary size
+
+An array of slices of bytes of arbitrary size is hashed by sequentially hashing each slice in the array. The previous section defines how each slice is hashed.
