@@ -22,22 +22,13 @@ In order to successfully compute the label of a node, we therefore need a protoc
  * Slices of bytes of arbirary size.
  * Arrays of slices of bytes of arbitrary size (the number of `Field`s in a `collection` is fixed, while the length of each `value` can vary).
 
-#### Boolean values
+**Remark**: the cryptographic hash function **`SHA256`** is used to compute all the hashes in the `collections` library.
 
- * Boolean value `false` is hashed as `uint8(0)`.
- * Boolean value `true` is hashed as `uint8(1)`.
-
-#### Arrays of bytes of fixed size
-
-An array of bytes of fixed size is hashed as-is.
-
-#### Slices of bytes of arbitrary size
-
-A slice of bytes (`[]byte`) is hashed by:
-
- * Hashing the 64 bit encoding of its size in **big endian format**.
- * Hashing its content.
-
-#### Arrays of slices of bytes of arbitrary size
-
-An array of slices of bytes of arbitrary size is hashed by sequentially hashing each slice in the array. The previous section defines how each slice is hashed.
+ * Boolean values are hashed as follows:
+   + Boolean value `false` is hashed as `uint8(0)`.
+   + Boolean value `true` is hashed as `uint8(1)`.
+ * An array of bytes of fixed size is hashed as-is.
+ * A slice of bytes (`[]byte`) is hashed by:
+   + Hashing the 64 bit encoding of its size in **big endian format**.
+   + Hashing its content.
+ * An array of slices of bytes of arbitrary size is hashed by sequentially hashing each slice in the array. The previous point defines how each slice is hashed.
